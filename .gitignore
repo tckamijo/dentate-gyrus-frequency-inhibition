@@ -1,0 +1,62 @@
+# ---- macOS system files ----
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ---- Backup and temporary archives ----
+*.tar.gz
+*.zip
+*.bak
+*.tmp
+
+# ---- Python cache and compiled files ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# ---- Virtual environment folders ----
+.venv/
+env/
+venv/
+ENV/
+.ipynb_checkpoints/
+
+# ---- Logs ----
+*.log
+
+# ---- Data and intermediate files (temporary) ----
+*.csv~
+*.dat~
+*.tmp
+*.npy
+*.npz
+
+# ---- IDE and editor files ----
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---- OS-specific trash ----
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ---- Exclude figures EXCEPT those in Figures/ directory ----
+# This keeps publication figures while ignoring temporary plots
+*.png
+*.tiff
+*.jpg
+*.jpeg
+
+# But keep everything in Figures/ directory
+!Figures/
+!Figures/*.png
+!Figures/*.tiff
+!Figures/*.jpg
+!Figures/*.jpeg
+
+# Exclude large TIFF files (>100MB)
+Figures/*.tiff

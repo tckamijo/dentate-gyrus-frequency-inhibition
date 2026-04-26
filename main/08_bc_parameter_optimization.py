@@ -21,6 +21,9 @@ Tests:
 Total: 500 simulations
 """
 
+import matplotlib
+matplotlib.use('Agg')  # Non-interactive backend - works in any environment
+
 import numpy as np
 import matplotlib.pyplot as plt
 from datetime import datetime
@@ -431,7 +434,7 @@ def generate_pattern(frequency, n_pulses=10, jitter=1.0):
 # PARAMETER SWEEP
 # ============================================================================
 
-def parameter_sweep(n_trials=10):
+def parameter_sweep(n_trials=100):
     """
     Systematic parameter sweep using the original implementation.
     """
@@ -749,7 +752,7 @@ def main():
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     
     # Run parameter sweep
-    results = parameter_sweep(n_trials=10)
+    results = parameter_sweep(n_trials=100)
     
     # Convert to DataFrame
     results_df = pd.DataFrame(results)

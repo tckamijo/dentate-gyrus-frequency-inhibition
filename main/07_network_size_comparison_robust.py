@@ -9,6 +9,9 @@ with n=30 trials per condition for statistical robustness.
 Generates updated network_size_comparison figure with error bars.
 """
 
+import matplotlib
+matplotlib.use('Agg')  # Non-interactive backend - works in any environment
+
 import numpy as np
 import matplotlib.pyplot as plt
 from datetime import datetime
@@ -203,7 +206,7 @@ def evaluate_pattern_separation(network, pattern1, pattern2):
 # MAIN COMPARISON FUNCTION
 # ============================================================================
 
-def compare_network_sizes_robust(n_trials=30):
+def compare_network_sizes_robust(n_trials=100):
     """
     Compare 100 vs 1000 cell networks with multiple trials.
     
@@ -466,7 +469,7 @@ def main():
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     
     # Run comparison with n=30 trials (suitable for simulation data)
-    aggregated, all_results = compare_network_sizes_robust(n_trials=30)
+    aggregated, all_results = compare_network_sizes_robust(n_trials=100)
     
     # Create figure
     fig = plot_network_comparison_with_stats(aggregated, timestamp)

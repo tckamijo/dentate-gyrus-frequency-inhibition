@@ -1,62 +1,37 @@
-# ---- macOS system files ----
-.DS_Store
-.AppleDouble
-.LSOverride
-
-# ---- Backup and temporary archives ----
-*.tar.gz
-*.zip
-*.bak
-*.tmp
-
-# ---- Python cache and compiled files ----
+# Python
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
+*$py.class
 *.so
-
-# ---- Virtual environment folders ----
+.Python
 .venv/
-env/
 venv/
+env/
 ENV/
-.ipynb_checkpoints/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
 
-# ---- Logs ----
-*.log
+# OS
+.DS_Store
+Thumbs.db
 
-# ---- Data and intermediate files (temporary) ----
-*.csv~
-*.dat~
-*.tmp
-*.npy
-*.npz
-
-# ---- IDE and editor files ----
+# Editor
 .vscode/
 .idea/
 *.swp
+*.swo
 *~
 
-# ---- OS-specific trash ----
-Thumbs.db
-ehthumbs.db
-Desktop.ini
+# Run-time logs (kept by run_all.sh in working dir)
+*_run.log
+nohup.out
 
-# ---- Exclude figures EXCEPT those in Figures/ directory ----
-# This keeps publication figures while ignoring temporary plots
-*.png
-*.tiff
-*.jpg
-*.jpeg
+# Large transient outputs (uncomment if you don't want big TIFFs in the repo)
+# *.tiff
+# *.TIFF
 
-# But keep everything in Figures/ directory
-!Figures/
-!Figures/*.png
-!Figures/*.tiff
-!Figures/*.jpg
-!Figures/*.jpeg
-
-# Exclude large TIFF files (>100MB)
-Figures/*.tiff
+# Backup files
+*.bak
+*.orig

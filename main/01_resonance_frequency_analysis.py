@@ -30,6 +30,9 @@ Predicted resonances:
 We will test: 2-45Hz range in strategic steps to capture all predicted peaks.
 """
 
+import matplotlib
+matplotlib.use('Agg')  # Non-interactive backend - works in any environment
+
 import numpy as np
 import matplotlib.pyplot as plt
 from datetime import datetime
@@ -391,7 +394,7 @@ def create_frequency_grid(predictions, resolution='medium'):
 # RESONANCE SCAN
 # ============================================================================
 
-def run_resonance_scan(n_trials=30, resolution='medium'):
+def run_resonance_scan(n_trials=100, resolution='medium'):
     """Scan frequencies to find resonance peaks."""
     
     print("\nPredicting resonance frequencies from synaptic time constants...")
@@ -605,7 +608,7 @@ def main():
     print()
     
     # Run scan
-    results, predictions = run_resonance_scan(n_trials=30, resolution='medium')
+    results, predictions = run_resonance_scan(n_trials=100, resolution='medium')
     
     # Analyze and visualize
     fig, peaks = plot_resonance_analysis(results, predictions, timestamp)

@@ -1,14 +1,7 @@
-# Python dependencies for hippocampus three-pathway model
-# Analysis and simulation code
+# Pinned to major versions known to work with the v2.0.0 scripts.
+# All dependencies are pure-Python or have widely available wheels.
 
-# Core scientific computing
-numpy>=1.20.0
-scipy>=1.6.0
-pandas>=1.2.0
-
-# Visualization
-matplotlib>=3.3.0
-
-# Optional but recommended
-jupyter>=1.0.0  # For interactive analysis
-seaborn>=0.11.0  # Enhanced visualization (if used)
+numpy>=1.24,<3.0
+scipy>=1.10,<2.0
+matplotlib>=3.7,<4.0
+pandas>=2.0,<3.0

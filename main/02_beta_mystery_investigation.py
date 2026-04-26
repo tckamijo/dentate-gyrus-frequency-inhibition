@@ -26,6 +26,9 @@ Strategy:
 - Test with different lateral inhibition strengths
 """
 
+import matplotlib
+matplotlib.use('Agg')  # Non-interactive backend - works in any environment
+
 import numpy as np
 import matplotlib.pyplot as plt
 from datetime import datetime
@@ -328,7 +331,7 @@ def generate_pattern(frequency, n_pulses=10, jitter=1.0, phase_offsets={'DD': 0,
 # INVESTIGATION EXPERIMENTS
 # ============================================================================
 
-def experiment_1_fine_scan(n_trials=30):
+def experiment_1_fine_scan(n_trials=100):
     """Ultra-fine scan 10-16Hz to pinpoint exact peak."""
     print("\nEXPERIMENT 1: Ultra-fine frequency scan (10-16Hz)")
     print("-" * 70)
@@ -360,7 +363,7 @@ def experiment_1_fine_scan(n_trials=30):
     return results
 
 
-def experiment_2_pathway_isolation(frequencies=[11.8, 13.5], n_trials=20):
+def experiment_2_pathway_isolation(frequencies=[11.8, 13.5], n_trials=100):
     """Test each pathway in isolation."""
     print("\nEXPERIMENT 2: Pathway isolation")
     print("-" * 70)
@@ -405,7 +408,7 @@ def experiment_2_pathway_isolation(frequencies=[11.8, 13.5], n_trials=20):
     return results
 
 
-def experiment_3_phase_effects(frequencies=[11.8, 13.5], n_trials=20):
+def experiment_3_phase_effects(frequencies=[11.8, 13.5], n_trials=100):
     """Test effect of phase offsets."""
     print("\nEXPERIMENT 3: Phase offset effects")
     print("-" * 70)
@@ -449,7 +452,7 @@ def experiment_3_phase_effects(frequencies=[11.8, 13.5], n_trials=20):
     return results
 
 
-def experiment_4_lateral_inhibition(frequencies=[11.8, 13.5], n_trials=20):
+def experiment_4_lateral_inhibition(frequencies=[11.8, 13.5], n_trials=100):
     """Test effect of lateral inhibition strength."""
     print("\nEXPERIMENT 4: Lateral inhibition strength")
     print("-" * 70)
@@ -664,10 +667,10 @@ def main():
     print()
     
     # Run experiments
-    exp1 = experiment_1_fine_scan(n_trials=30)
-    exp2 = experiment_2_pathway_isolation(frequencies=[11.8, 13.5], n_trials=20)
-    exp3 = experiment_3_phase_effects(frequencies=[11.8, 13.5], n_trials=20)
-    exp4 = experiment_4_lateral_inhibition(frequencies=[11.8, 13.5], n_trials=20)
+    exp1 = experiment_1_fine_scan(n_trials=100)
+    exp2 = experiment_2_pathway_isolation(frequencies=[11.8, 13.5], n_trials=100)
+    exp3 = experiment_3_phase_effects(frequencies=[11.8, 13.5], n_trials=100)
+    exp4 = experiment_4_lateral_inhibition(frequencies=[11.8, 13.5], n_trials=100)
     
     # Visualize
     fig = plot_investigation_results(exp1, exp2, exp3, exp4, timestamp)

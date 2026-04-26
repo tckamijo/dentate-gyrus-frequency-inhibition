@@ -20,6 +20,9 @@ This script investigates:
 Goal: Understand WHY 15Hz is special/unstable
 """
 
+import matplotlib
+matplotlib.use('Agg')  # Non-interactive backend - works in any environment
+
 import numpy as np
 import matplotlib.pyplot as plt
 from datetime import datetime
@@ -385,7 +388,7 @@ def analyze_phase_locking(spike_times, frequency, duration):
     return max(0, locking_strength)
 
 
-def run_beta_band_scan(n_trials=30):
+def run_beta_band_scan(n_trials=100):
     """Scan frequencies from 12-18Hz in fine steps."""
     
     print("\nScanning Beta band (12-18Hz) with fine resolution...")
@@ -645,7 +648,7 @@ def main():
     print()
     
     # Run fine frequency scan
-    results = run_beta_band_scan(n_trials=30)
+    results = run_beta_band_scan(n_trials=100)
     
     # Create analysis figure
     fig = plot_beta_analysis(results, timestamp)

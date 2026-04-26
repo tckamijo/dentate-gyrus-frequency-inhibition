@@ -16,6 +16,9 @@ Pattern separation index: 1 - (overlap_output / overlap_input)
 - Negative = orthogonalization failed
 """
 
+import matplotlib
+matplotlib.use('Agg')  # Non-interactive backend - works in any environment
+
 import numpy as np
 import matplotlib.pyplot as plt
 from datetime import datetime
@@ -381,7 +384,7 @@ def calculate_separation_index(active_A, active_B):
 # PARAMETER SWEEP
 # ============================================================================
 
-def parameter_sweep(n_trials=20):
+def parameter_sweep(n_trials=100):
     """
     Test pattern separation across parameters.
     """
@@ -622,7 +625,7 @@ def main():
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     
     # Run parameter sweep
-    results = parameter_sweep(n_trials=20)
+    results = parameter_sweep(n_trials=100)
     
     # Convert to DataFrame
     results_df = pd.DataFrame(results)

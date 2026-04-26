@@ -23,6 +23,9 @@ This script performs 3 additional analyses:
 This will give us the COMPLETE picture.
 """
 
+import matplotlib
+matplotlib.use('Agg')  # Non-interactive backend - works in any environment
+
 import numpy as np
 import matplotlib.pyplot as plt
 from datetime import datetime
@@ -320,7 +323,7 @@ def generate_pattern(frequency, n_pulses=10, jitter=1.0):
 # ANALYSIS 1: Fine scan 15-30Hz
 # ============================================================================
 
-def analysis_1_fine_scan_15_30(n_trials=30):
+def analysis_1_fine_scan_15_30(n_trials=100):
     """Detailed scan of 15-30Hz to find missed resonances."""
     
     print("\nANALYSIS 1: Fine scan 15-30Hz")
@@ -358,7 +361,7 @@ def analysis_1_fine_scan_15_30(n_trials=30):
 # ANALYSIS 2: BC integration at 22.2Hz
 # ============================================================================
 
-def analysis_2_bc_at_22hz(n_trials=10):
+def analysis_2_bc_at_22hz(n_trials=100):
     """Test BC inhibition at 22.2Hz (SuM prediction)."""
     
     print("\nANALYSIS 2: BC integration at 22.2Hz (SuM tau_facil prediction)")
@@ -425,7 +428,7 @@ def analysis_2_bc_at_22hz(n_trials=10):
 # ANALYSIS 3: Complete 5-resonance comparison
 # ============================================================================
 
-def analysis_3_complete_comparison(n_trials=8):
+def analysis_3_complete_comparison(n_trials=100):
     """Compare ALL 5 resonances with optimal BC parameters."""
     
     print("\nANALYSIS 3: Complete 5-resonance comparison")
@@ -643,9 +646,9 @@ def main():
     print()
     
     # Run analyses
-    scan_results = analysis_1_fine_scan_15_30(n_trials=30)
-    bc22_results, baseline_22_mean, baseline_22_std = analysis_2_bc_at_22hz(n_trials=10)
-    comparison_results = analysis_3_complete_comparison(n_trials=8)
+    scan_results = analysis_1_fine_scan_15_30(n_trials=100)
+    bc22_results, baseline_22_mean, baseline_22_std = analysis_2_bc_at_22hz(n_trials=100)
+    comparison_results = analysis_3_complete_comparison(n_trials=100)
     
     # Visualize
     fig = plot_additional_analysis(scan_results, bc22_results, comparison_results, timestamp)

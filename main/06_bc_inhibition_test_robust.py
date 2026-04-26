@@ -11,6 +11,9 @@ No external dependencies except standard libraries.
 Generates statistically robust version of bc_inhibition_test figure.
 """
 
+import matplotlib
+matplotlib.use('Agg')  # Non-interactive backend - works in any environment
+
 import numpy as np
 import matplotlib.pyplot as plt
 from datetime import datetime
@@ -542,7 +545,7 @@ def generate_pattern(frequency, n_pulses=10, jitter=1.0):
 # MAIN TEST FUNCTION
 # ============================================================================
 
-def test_bc_inhibition_robust(n_trials=30):
+def test_bc_inhibition_robust(n_trials=100):
     """
     Test BC inhibition with multiple trials for statistical robustness.
     
@@ -828,7 +831,7 @@ def main():
     print(f"Output directory: {os.path.abspath(output_dir)}")
     
     # Run test with n=10 trials
-    aggregated, all_results = test_bc_inhibition_robust(n_trials=30)
+    aggregated, all_results = test_bc_inhibition_robust(n_trials=100)
     
     # Create figure
     fig = plot_bc_comparison_with_stats(aggregated, timestamp, output_dir)

@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software and the accompanying manuscript."
+title: "Frequency-Dependent Basket Cell Inhibition in the Dentate Gyrus: simulation code"
+abstract: >-
+  A 1,000-cell network model of the dentate gyrus implementing
+  Tsodyks-Markram dynamic synapses on three perforant-path inputs
+  (DD/MD/PD) with explicit basket cell inhibition. Simulations
+  demonstrate a phase-transition-like emergence of frequency-dependent
+  pattern separation at gamma frequencies.
+type: software
+authors:
+  - family-names: Kamijo
+    given-names: Tadanobu Chuyo
+    orcid: "https://orcid.org/0000-0001-6587-7231"
+    affiliation: "Department of Systems Physiology, Graduate School of Medicine, University of the Ryukyus, Okinawa, Japan"
+    email: tadanobu@cs.u-ryukyu.ac.jp
+  - family-names: Nakajima
+    given-names: Naoki
+    affiliation: "Tamagawa University, Tokyo, Japan"
+  - family-names: Aihara
+    given-names: Takeshi
+    affiliation: "Tamagawa University, Tokyo, Japan"
+version: "v2.0.0"
+date-released: "2026-04-25"
+license: MIT
+repository-code: "https://github.com/tckamijo/dentate-gyrus-frequency-inhibition"
+url: "https://github.com/tckamijo/dentate-gyrus-frequency-inhibition"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.17597078
+    description: "Concept DOI (resolves to the latest version on Zenodo)"
+keywords:
+  - dentate gyrus
+  - basket cell inhibition
+  - pattern separation
+  - Tsodyks-Markram model
+  - computational neuroscience
+  - hippocampus
+  - gamma oscillation
+  - phase transition
+preferred-citation:
+  type: article
+  title: "Frequency-Dependent Basket Cell Inhibition Optimizes Pattern Separation at Gamma Frequencies in Dentate Gyrus"
+  authors:
+    - family-names: Kamijo
+      given-names: Tadanobu Chuyo
+      orcid: "https://orcid.org/0000-0001-6587-7231"
+    - family-names: Nakajima
+      given-names: Naoki
+    - family-names: Aihara
+      given-names: Takeshi
+  journal: "eNeuro"
+  year: 2026
+  notes: "Under review."

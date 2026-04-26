@@ -23,6 +23,9 @@ This will help us understand:
 - Optimal inhibition strategies for different brain states
 """
 
+import matplotlib
+matplotlib.use('Agg')  # Non-interactive backend - works in any environment
+
 import numpy as np
 import matplotlib.pyplot as plt
 from datetime import datetime
@@ -334,7 +337,7 @@ def generate_pattern(frequency, n_pulses=10, jitter=1.0):
 # INTEGRATION ANALYSIS
 # ============================================================================
 
-def analyze_bc_at_resonances(n_trials=10):
+def analyze_bc_at_resonances(n_trials=100):
     """Analyze BC inhibition at each resonance frequency."""
     
     print("\nAnalyzing BC inhibition at resonance frequencies...")
@@ -630,7 +633,7 @@ def main():
     print()
     
     # Run analysis
-    results = analyze_bc_at_resonances(n_trials=10)
+    results = analyze_bc_at_resonances(n_trials=100)
     
     # Find optimal parameters
     optimal_params = find_optimal_bc_parameters(results)
